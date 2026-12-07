@@ -270,9 +270,9 @@
 /* ========== Pio definition for UART peripheral ========== */
 #define PIO_PA8A_URXD        (1u << 8)  /**< \brief Uart signal: URXD */
 #define PIO_PA9A_UTXD        (1u << 9)  /**< \brief Uart signal: UTXD */
-/* ========== Pio definition for UOTGHS peripheral ========== */
-#define PIO_PB11A_UOTGID     (1u << 11) /**< \brief Uotghs signal: UOTGID */
-#define PIO_PB10A_UOTGVBOF   (1u << 10) /**< \brief Uotghs signal: UOTGVBOF */
+/* ========== Pio definition for USBHS peripheral ========== */
+#define PIO_PB11A_UOTGID     (1u << 11) /**< \brief Usbhs signal: UOTGID */
+#define PIO_PB10A_UOTGVBOF   (1u << 10) /**< \brief Usbhs signal: UOTGVBOF */
 /* ========== Pio definition for USART0 peripheral ========== */
 #define PIO_PB26A_CTS0       (1u << 26) /**< \brief Usart0 signal: CTS0 */
 #define PIO_PB25A_RTS0       (1u << 25) /**< \brief Usart0 signal: RTS0 */

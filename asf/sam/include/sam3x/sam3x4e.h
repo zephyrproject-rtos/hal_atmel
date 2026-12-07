@@ -103,7 +103,7 @@ typedef enum IRQn
   ADC_IRQn             = 37, /**< 37 SAM3X4E ADC Controller (ADC) */
   DACC_IRQn            = 38, /**< 38 SAM3X4E DAC Controller (DACC) */
   DMAC_IRQn            = 39, /**< 39 SAM3X4E DMA Controller (DMAC) */
-  UOTGHS_IRQn          = 40, /**< 40 SAM3X4E USB OTG High Speed (UOTGHS) */
+  USBHS_IRQn           = 40, /**< 40 SAM3X4E USB OTG High Speed (USBHS) */
   TRNG_IRQn            = 41, /**< 41 SAM3X4E True Random Number Generator (TRNG) */
   EMAC_IRQn            = 42, /**< 42 SAM3X4E Ethernet MAC (EMAC) */
   CAN0_IRQn            = 43, /**< 43 SAM3X4E CAN Controller 0 (CAN0) */
@@ -175,7 +175,7 @@ typedef struct _DeviceVectors
   void* pfnADC_Handler;    /* 37 ADC Controller */
   void* pfnDACC_Handler;   /* 38 DAC Controller */
   void* pfnDMAC_Handler;   /* 39 DMA Controller */
-  void* pfnUOTGHS_Handler; /* 40 USB OTG High Speed */
+  void* pfnUSBHS_Handler;  /* 40 USB OTG High Speed */
   void* pfnTRNG_Handler;   /* 41 True Random Number Generator */
   void* pfnEMAC_Handler;   /* 42 Ethernet MAC */
   void* pfnCAN0_Handler;   /* 43 CAN Controller 0 */
@@ -230,7 +230,7 @@ void TRNG_Handler       ( void );
 void TWI0_Handler       ( void );
 void TWI1_Handler       ( void );
 void UART_Handler       ( void );
-void UOTGHS_Handler     ( void );
+void USBHS_Handler      ( void );
 void USART0_Handler     ( void );
 void USART1_Handler     ( void );
 void USART2_Handler     ( void );
@@ -288,7 +288,7 @@ void WDT_Handler        ( void );
 #include "component/trng.h"
 #include "component/twi.h"
 #include "component/uart.h"
-#include "component/uotghs.h"
+#include "component/usbhs.h"
 #include "component/usart.h"
 #include "component/wdt.h"
 /*@}*/
@@ -312,7 +312,7 @@ void WDT_Handler        ( void );
 #include "instance/usart1.h"
 #include "instance/usart2.h"
 #include "instance/usart3.h"
-#include "instance/uotghs.h"
+#include "instance/usbhs.h"
 #include "instance/emac.h"
 #include "instance/can0.h"
 #include "instance/can1.h"
@@ -381,7 +381,7 @@ void WDT_Handler        ( void );
 #define ID_ADC    (37) /**< \brief ADC Controller (ADC) */
 #define ID_DACC   (38) /**< \brief DAC Controller (DACC) */
 #define ID_DMAC   (39) /**< \brief DMA Controller (DMAC) */
-#define ID_UOTGHS (40) /**< \brief USB OTG High Speed (UOTGHS) */
+#define ID_USBHS  (40) /**< \brief USB OTG High Speed (USBHS) */
 #define ID_TRNG   (41) /**< \brief True Random Number Generator (TRNG) */
 #define ID_EMAC   (42) /**< \brief Ethernet MAC (EMAC) */
 #define ID_CAN0   (43) /**< \brief CAN Controller 0 (CAN0) */
@@ -417,7 +417,7 @@ void WDT_Handler        ( void );
 #define PDC_USART2 (0x400A0100U) /**< \brief (PDC_USART2) Base Address */
 #define USART3     (0x400A4000U) /**< \brief (USART3    ) Base Address */
 #define PDC_USART3 (0x400A4100U) /**< \brief (PDC_USART3) Base Address */
-#define UOTGHS     (0x400AC000U) /**< \brief (UOTGHS    ) Base Address */
+#define USBHS      (0x400AC000U) /**< \brief (USBHS     ) Base Address */
 #define EMAC       (0x400B0000U) /**< \brief (EMAC      ) Base Address */
 #define CAN0       (0x400B4000U) /**< \brief (CAN0      ) Base Address */
 #define CAN1       (0x400B8000U) /**< \brief (CAN1      ) Base Address */
@@ -466,7 +466,7 @@ void WDT_Handler        ( void );
 #define PDC_USART2 ((Pdc    *)0x400A0100U) /**< \brief (PDC_USART2) Base Address */
 #define USART3     ((Usart  *)0x400A4000U) /**< \brief (USART3    ) Base Address */
 #define PDC_USART3 ((Pdc    *)0x400A4100U) /**< \brief (PDC_USART3) Base Address */
-#define UOTGHS     ((Uotghs *)0x400AC000U) /**< \brief (UOTGHS    ) Base Address */
+#define USBHS      ((Usbhs  *)0x400AC000U) /**< \brief (USBHS     ) Base Address */
 #define EMAC       ((Emac   *)0x400B0000U) /**< \brief (EMAC      ) Base Address */
 #define CAN0       ((Can    *)0x400B4000U) /**< \brief (CAN0      ) Base Address */
 #define CAN1       ((Can    *)0x400B8000U) /**< \brief (CAN1      ) Base Address */
@@ -534,7 +534,7 @@ void WDT_Handler        ( void );
 #define IRAM0_ADDR      (0x20000000u) /**< Internal RAM 0 base address */
 #define IRAM1_ADDR      (0x20080000u) /**< Internal RAM 1 base address */
 #define NFC_RAM_ADDR    (0x20100000u) /**< NAND Flash Controller RAM base address */
-#define UOTGHS_RAM_ADDR (0x20180000u) /**< USB On-The-Go Interface RAM base address */
+#define USBHS_RAM_ADDR  (0x20180000u) /**< USB On-The-Go Interface RAM base address */
 #define EBI_CS0_ADDR    (0x60000000u) /**< EBI Chip Select 0 base address */
 #define EBI_CS1_ADDR    (0x61000000u) /**< EBI Chip Select 1 base address */
 #define EBI_CS2_ADDR    (0x62000000u) /**< EBI Chip Select 2 base address */
