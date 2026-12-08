@@ -47,3 +47,4 @@ Patch Lst:
    * Fix missing ADC_MR_STARTUP and ADC_MR_SETTLING macros
    * Fix missing DACC_MR_USER_SEL macro
    * Rename UOTGHS registers to USBHS to match the other SAM USB controllers
+   * Add missing USBHS position, mask and value macros
